@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Baby 💕</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+    text-align:center;
+    overflow:hidden;
+}
+
+/* floating hearts */
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-110vh);}
+}
+
+/* buttons */
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.yes{
+    background:#ff5ca8;
+    color:white;
+}
+
+.no{
+    background:#888;
+    color:white;
+}
+
+/* containers */
+
+.page{
+    margin-top:120px;
+}
+
+/* doors */
+
+.door{
+    display:inline-block;
+    background:#ff9ac7;
+    padding:50px;
+    margin:20px;
+    border-radius:20px;
+    font-size:25px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.door:hover{
+    transform:scale(1.1);
+}
+
+.slider{
+    width:300px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- page 1 -->
+
+<div id="page1" class="page">
+<h1>✨ Is this destiny? ✨</h1>
+
+<button class="yes" onclick="yes()">Yes 💖</button>
+<button class="no" onclick="no()">No</button>
+</div>
+
+
+<!-- page 2 -->
+
+<div id="page2" class="page" style="display:none;">
+<h1>Oh hiiii babyyyy 🥺💞</h1>
+<p>How much do you love me?</p>
+
+<input class="slider" type="range" min="1" max="100" value="50" id="love">
+
+<h2 id="value">50%</h2>
+
+<button class="yes" onclick="submitLove()">Submit 💘</button>
+</div>
+
+
+<!-- page 3 -->
+
+<div id="page3" class="page" style="display:none;">
+<h1>Woahhhh 😳</h1>
+<p>Well I love you way more my baby 💕</p>
+
+<h2>Do you trust me?</h2>
+
+<div class="door" onclick="goodDoor()">🚪</div>
+<div class="door" onclick="bearDoor()">🚪</div>
+<div class="door" onclick="bearDoor()">🚪</div>
+
+<p>👆 choose wisely</p>
+</div>
+
+
+<!-- good ending -->
+
+<div id="good" class="page" style="display:none;">
+<h1>Mwahhhhh 💖</h1>
+<p>I love you sooo much 🥺</p>
+
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="220">
+
+<p>You are my favorite person ever 💞</p>
+</div>
+
+
+<!-- bear ending -->
+
+<div id="bear" class="page" style="display:none;">
+<h1>🐻</h1>
+<p>Oh noooo the bear ate you 😭</p>
+<p>Try again baby 😂</p>
+</div>
+
+
+<script>
+
+/* slider value */
+
+let slider = document.getElementById("love")
+let value = document.getElementById("value")
+
+slider.oninput = function(){
+value.innerHTML = this.value + "%"
+}
+
+/* page buttons */
+
+function yes(){
+document.getElementById("page1").style.display="none"
+document.getElementById("page2").style.display="block"
+}
+
+function no(){
+alert("then get outtt 😤😂")
+}
+
+function submitLove(){
+document.getElementById("page2").style.display="none"
+document.getElementById("page3").style.display="block"
+}
+
+function goodDoor(){
+document.getElementById("page3").style.display="none"
+document.getElementById("good").style.display="block"
+}
+
+function bearDoor(){
+document.getElementById("page3").style.display="none"
+document.getElementById("bear").style.display="block"
+}
+
+/* floating hearts generator */
+
+function createHeart(){
+
+const heart = document.createElement("div")
+heart.classList.add("heart")
+
+heart.innerHTML = "💖"
+
+heart.style.left = Math.random()*100 + "vw"
+heart.style.fontSize = (Math.random()*20+10)+"px"
+heart.style.animationDuration = (Math.random()*3+3)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html>
